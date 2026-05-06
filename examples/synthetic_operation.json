@@ -1,0 +1,51 @@
+﻿{
+  "operation_name": "CITADEL-SPARROW",
+  "scope": "Authorized internal adversary emulation in isolated lab network",
+  "events": [
+    {
+      "id": "evt-001",
+      "phase": "recon",
+      "action": "Passive DNS and service metadata collection",
+      "risk_level": "low",
+      "detection_surface": "network",
+      "opsec_notes": "Read-only recon with approved sources",
+      "detected": true
+    },
+    {
+      "id": "evt-002",
+      "phase": "access",
+      "action": "Simulated phishing awareness test payload registration",
+      "risk_level": "medium",
+      "detection_surface": "email",
+      "opsec_notes": "Synthetic payload; no credential capture",
+      "detected": true
+    },
+    {
+      "id": "evt-003",
+      "phase": "execution",
+      "action": "Controlled script execution in sandbox host",
+      "risk_level": "medium",
+      "detection_surface": "endpoint",
+      "opsec_notes": "Lab-only workload",
+      "detected": false
+    },
+    {
+      "id": "evt-004",
+      "phase": "lateral",
+      "action": "Identity path simulation through predefined trust map",
+      "risk_level": "high",
+      "detection_surface": "identity",
+      "opsec_notes": "No real authentication attempts",
+      "detected": true
+    },
+    {
+      "id": "evt-005",
+      "phase": "objective",
+      "action": "Synthetic data access validation and evidence tagging",
+      "risk_level": "low",
+      "detection_surface": "application",
+      "opsec_notes": "No production data involved",
+      "detected": false
+    }
+  ]
+}

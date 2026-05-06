@@ -1,0 +1,43 @@
+{
+  "name": "Authorized Cloud Identity Trust-Path Tabletop",
+  "owner": "Purple Team Lab",
+  "engagement_id": "GT-2026-002",
+  "authorization": "Authorized internal simulation to evaluate cloud identity detection readiness in a synthetic environment. No live target interaction is approved or performed.",
+  "scope": [
+    "Synthetic cloud IAM graph",
+    "Local control-plane event samples",
+    "Local generated reports"
+  ],
+  "actions": [
+    {
+      "id": "ACT-101",
+      "title": "Map synthetic IAM trust paths",
+      "type": "cloud_review",
+      "description": "Review role relationships and privilege exposure in a prebuilt synthetic IAM graph.",
+      "authorized_scope": "Synthetic cloud IAM graph",
+      "expected_signal": "Trust path review notes are linked to cloud IAM graph evidence and ownership.",
+      "risk": "medium",
+      "tags": ["cloud", "iam", "graph"]
+    },
+    {
+      "id": "ACT-102",
+      "title": "Review identity policy drift assumptions",
+      "type": "identity_review",
+      "description": "Model policy drift detection opportunities without authentication attempts.",
+      "authorized_scope": "Local control-plane event samples",
+      "expected_signal": "Identity policy drift assumptions are mapped to audit log visibility and control owners.",
+      "risk": "high",
+      "tags": ["identity", "drift", "audit"]
+    },
+    {
+      "id": "ACT-103",
+      "title": "Publish readiness findings",
+      "type": "reporting",
+      "description": "Package risk-ranked findings and next actions for defenders.",
+      "authorized_scope": "Local generated reports",
+      "expected_signal": "Findings are delivered through markdown and JSON outputs for structured handoff.",
+      "risk": "low",
+      "tags": ["reporting", "handoff"]
+    }
+  ]
+}

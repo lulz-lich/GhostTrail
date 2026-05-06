@@ -1,0 +1,54 @@
+﻿{
+  "name": "Contoso SaaS Detection Readiness Tabletop",
+  "owner": "Security Engineering Lab",
+  "engagement_id": "GT-2026-001",
+  "authorization": "Authorized internal tabletop simulation for defensive validation of the Contoso SaaS lab environment. No live probing or exploitation is approved or performed.",
+  "scope": [
+    "Synthetic SaaS asset inventory",
+    "Local example logs and documentation only",
+    "Dummy secrets and canary tokens in test fixtures",
+    "Local generated reports"
+  ],
+  "actions": [
+    {
+      "id": "ACT-001",
+      "title": "Map declared internet-facing assets",
+      "type": "recon",
+      "description": "Review the approved asset inventory and identify expected visibility signals for defenders.",
+      "authorized_scope": "Synthetic SaaS asset inventory",
+      "expected_signal": "Asset inventory delta and passive DNS review notes are created for stakeholder review.",
+      "risk": "low",
+      "tags": ["asm", "passive", "inventory"]
+    },
+    {
+      "id": "ACT-002",
+      "title": "Review application route exposure",
+      "type": "web_review",
+      "description": "Model benign route review activities and identify where web logs should provide coverage.",
+      "authorized_scope": "Local example logs and documentation only",
+      "expected_signal": "Expected route observations are mapped to WAF and application access log sources.",
+      "risk": "medium",
+      "tags": ["web", "routes", "waf"]
+    },
+    {
+      "id": "ACT-003",
+      "title": "Classify synthetic token findings",
+      "type": "secret_review",
+      "description": "Use dummy high-entropy strings to validate triage language and DLP ownership without exposing real secrets.",
+      "authorized_scope": "Dummy secrets and canary tokens in test fixtures",
+      "expected_signal": "Synthetic canary tokens are classified, redacted, and linked to code scanning evidence.",
+      "risk": "low",
+      "tags": ["secrets", "dlp", "redaction"]
+    },
+    {
+      "id": "ACT-004",
+      "title": "Package evidence and readiness gaps",
+      "type": "reporting",
+      "description": "Generate a concise stakeholder report with assumptions, detection opportunities, and safe next steps.",
+      "authorized_scope": "Local generated reports",
+      "expected_signal": "Markdown and optional JSON reports are generated locally for review.",
+      "risk": "info",
+      "tags": ["reporting", "handoff"]
+    }
+  ]
+}
